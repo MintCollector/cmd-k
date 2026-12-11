@@ -14,7 +14,7 @@ Run on the Mac that will run CmdK. The signing certificate lives in that Mac's l
 | `make snapshots` | Renders every Settings pane, the sheet, hits and the toast, light and dark, to `build/snapshots/`. Sample menus, offscreen, debug build; never touches your settings. |
 | `make dump` | Prints what ⌘K does in every open app. `ARGS=--tree` adds full menus. |
 | `make app` | Builds `build/CmdK.app` without signing. |
-| `make release` | Tests, builds an Apple silicon (arm64) `CmdK.app`, signs it ad hoc, zips it, tags `v<version>` and publishes a GitHub release. `DRY_RUN=1` stops after the zip. |
+| `make release` | Tests, builds an Apple silicon (arm64) `CmdK.app`, signs it with the release certificate, zips it, tags `v<version>` and publishes a GitHub release. `DRY_RUN=1` stops after the zip. |
 | `make clean` | Removes `build/` and `.build/`. |
 
 ## Why the Signing Certificate
@@ -26,11 +26,13 @@ Run on the Mac that will run CmdK. The signing certificate lives in that Mac's l
 
 ## Releasing
 
+0. Once, on the Mac that publishes: `make release-cert`. It makes the "CmdK Release Signing" certificate in its own keychain, `~/Library/Keychains/cmdk-release.keychain-db`, with a random password saved in the login keychain (`cmdk-release-keychain`).
 1. Bump `CFBundleShortVersionString` in `Resources/Info.plist`, commit, and push to `main`.
 2. `make release`. It refuses a dirty tree, a branch other than `main`, a `main` that differs from `origin/main`, or a tag that already exists.
 
 - `CFBundleVersion` in the release is the commit count, so each build number is higher than the last.
-- Releases are signed ad hoc, not with a certificate: they open on any Mac after **Open Anyway**, but each one loses the Accessibility permission (see the README).
+- Users' Accessibility permission is keyed to the release certificate, so it carries over between releases. **Every release must use the same certificate.** A new one makes every user grant Accessibility again. Keep a backup of the keychain file and its password.
+- The certificate is self-signed, not Apple's, so users still click **Open Anyway** once.
 
 ## Requirements
 

@@ -1,7 +1,8 @@
 #!/bin/bash
-# Builds an Apple silicon (arm64) CmdK.app, signs it ad hoc, zips it and publishes it
+# Builds an Apple silicon (arm64) CmdK.app, signs it with "CmdK Release Signing", zips it and publishes it
 # as a GitHub release tagged v<version>. The version is CFBundleShortVersionString in
 # Resources/Info.plist: bump it there and commit before releasing.
+# Every release must use the same certificate, or users lose the Accessibility grant on update.
 # Run via: make release      (DRY_RUN=1 builds the zip but doesn't tag or publish)
 set -euo pipefail
 
@@ -13,6 +14,8 @@ OUT=build/release
 APP="$OUT/CmdK.app"
 ZIP="$OUT/CmdK-$VERSION.zip"
 DRY_RUN="${DRY_RUN:-}"
+IDENTITY="CmdK Release Signing"
+KEYCHAIN="$HOME/Library/Keychains/cmdk-release.keychain-db"
 
 die() { echo "release: $*" >&2; exit 1; }
 
@@ -24,6 +27,9 @@ if [ -z "$DRY_RUN" ]; then
     ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null || die "$TAG already exists; bump CFBundleShortVersionString in $PLIST"
     gh auth status >/dev/null 2>&1 || die "gh isn't logged in; run: gh auth login"
 fi
+
+[ -e "$KEYCHAIN" ] || die "no $KEYCHAIN; run: make release-cert (first release only; after that, restore the backup)"
+security unlock-keychain -p "$(security find-generic-password -s cmdk-release-keychain -w)" "$KEYCHAIN"
 
 echo "== Testing"
 scripts/check-design-test.sh
@@ -40,8 +46,8 @@ cp "$PLIST" "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $(git rev-list --count HEAD)" "$APP/Contents/Info.plist"
 
-codesign --force --sign - "$APP"
-codesign --verify --strict "$APP"
+codesign --force --keychain "$KEYCHAIN" --sign "$IDENTITY" "$APP"
+codesign -d -r- "$APP" 2>&1 | grep designated
 lipo -info "$APP/Contents/MacOS/CmdK"
 
 ditto -c -k --keepParent "$APP" "$ZIP"
@@ -60,12 +66,11 @@ cat > "$NOTES" <<EOF
 
 1. Download **CmdK-$VERSION.zip**, unzip it, and move **CmdK.app** to Applications.
 2. Open it. macOS blocks it the first time, because it isn't notarized by Apple.
-   Go to **System Settings › Privacy & Security** and click **Open Anyway**.
+   Click **Done** (not Move to Trash), then go to **System Settings › Privacy & Security** and click **Open Anyway**.
    Or, in Terminal: \`xattr -dr com.apple.quarantine /Applications/CmdK.app\`
 3. Turn on **CmdK** in **System Settings › Privacy & Security › Accessibility**.
 
-**Updating:** after replacing the app, remove CmdK from the Accessibility list with **−**, then add it again.
-Each release has a new signature, so macOS forgets the old permission.
+**Updating:** quit CmdK, replace the app, open it. The Accessibility permission carries over.
 
 Apple silicon only (M1 or later), macOS 14 or later.
 

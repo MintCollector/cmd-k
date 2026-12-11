@@ -9,7 +9,8 @@
 #   make lint-design  flag UI values that should come from Theme (docs/design.md)
 #   make snapshots  render every pane in light and dark mode to build/snapshots (sample menus)
 #   make dump      print how every open app flows through the layers (ARGS=--tree for menus)
-#   make release   build an Apple silicon ad hoc signed CmdK.app and publish it as a GitHub release
+#   make release-cert  once, on the Mac that releases: create the "CmdK Release Signing" identity
+#   make release   build an Apple silicon CmdK.app signed with the release cert, publish a GitHub release
 
 APP_NAME    := CmdK
 IDENTITY    ?= CmdK Local Signing
@@ -17,10 +18,10 @@ INSTALL_DIR ?= $(HOME)/Applications
 APP         := build/$(APP_NAME).app
 BIN         := .build/release
 
-.PHONY: help test lint-design snapshots build app icon cert sign install update release dump clean
+.PHONY: help test lint-design snapshots build app icon cert sign install update release-cert release dump clean
 
 help:
-	@sed -n '1,12p' Makefile | sed 's/^# \{0,1\}//'
+	@sed -n '1,13p' Makefile | sed 's/^# \{0,1\}//'
 
 test: lint-design
 	swift test
@@ -74,6 +75,9 @@ update:
 	$(MAKE) install
 
 # Version comes from CFBundleShortVersionString in Resources/Info.plist. DRY_RUN=1 skips tag and publish.
+release-cert:
+	scripts/make-release-cert.sh
+
 release:
 	scripts/release.sh
 
