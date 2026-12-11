@@ -1,4 +1,4 @@
-# CmdK build, sign and install. Run on the Mac that will run CmdK (the signing identity lives in
+# Cmd-K build, sign and install. Run on the Mac that will run Cmd-K (the signing identity lives in
 # that Mac's login keychain). Everything is signed the same way every time, so the Accessibility
 # grant (keyed to the "CmdK Local Signing" certificate) survives rebuilds.
 #
@@ -9,17 +9,20 @@
 #   make lint-design  flag UI values that should come from Theme (docs/design.md)
 #   make snapshots  render every pane in light and dark mode to build/snapshots (sample menus)
 #   make dump      print how every open app flows through the layers (ARGS=--tree for menus)
+#   make release-cert  once, on the Mac that releases: create the "CmdK Release Signing" identity
+#   make release   build an Apple silicon Cmd-K.app signed with the release cert, publish a GitHub release
 
 APP_NAME    := CmdK
+BUNDLE      := Cmd-K
 IDENTITY    ?= CmdK Local Signing
 INSTALL_DIR ?= $(HOME)/Applications
-APP         := build/$(APP_NAME).app
+APP         := build/$(BUNDLE).app
 BIN         := .build/release
 
-.PHONY: help test lint-design snapshots build app icon cert sign install update dump clean
+.PHONY: help test lint-design snapshots build app icon cert sign install update release-cert release dump clean
 
 help:
-	@sed -n '1,14p' Makefile | sed 's/^# \{0,1\}//'
+	@sed -n '1,13p' Makefile | sed 's/^# \{0,1\}//'
 
 test: lint-design
 	swift test
@@ -63,14 +66,21 @@ sign: app
 install: sign
 	@pkill -x $(APP_NAME) && sleep 1 || true
 	mkdir -p $(INSTALL_DIR)
-	rm -rf $(INSTALL_DIR)/$(APP_NAME).app
-	ditto $(APP) $(INSTALL_DIR)/$(APP_NAME).app
-	open $(INSTALL_DIR)/$(APP_NAME).app
-	@echo "Installed $(INSTALL_DIR)/$(APP_NAME).app"
+	rm -rf $(INSTALL_DIR)/$(APP_NAME).app $(INSTALL_DIR)/$(BUNDLE).app
+	ditto $(APP) $(INSTALL_DIR)/$(BUNDLE).app
+	open $(INSTALL_DIR)/$(BUNDLE).app
+	@echo "Installed $(INSTALL_DIR)/$(BUNDLE).app"
 
 update:
 	git pull --ff-only
 	$(MAKE) install
+
+# Version comes from CFBundleShortVersionString in Resources/Info.plist. DRY_RUN=1 skips tag and publish.
+release-cert:
+	scripts/make-release-cert.sh
+
+release:
+	scripts/release.sh
 
 # Offscreen, from a debug build, with sample menus in a throwaway home; -appsFilter all lists them.
 snapshots:

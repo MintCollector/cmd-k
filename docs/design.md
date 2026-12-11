@@ -1,4 +1,4 @@
-# CmdK Design System
+# Cmd-K Design System
 
 A native Mac utility. It should feel like part of macOS, with one signature: **the ultramarine keycap**. It is the app icon, and it is how the trigger (⌘K) is drawn everywhere in the app. The tokens live in `Sources/CmdK/Theme.swift`; take values from there, never inline. `make lint-design` (run by `make test`) fails on a literal anywhere else, and `make snapshots` renders every pane in light and dark mode to check by eye.
 
@@ -33,7 +33,7 @@ System font (SF Pro) only. Sizes come from the Dynamic Type styles.
 | Body, menu rows, explanations | `.callout` |
 | Counts, subtitles, hints | `.caption`, secondary |
 | Sidebar items | `Font.sidebarItem`: 14pt, medium |
-| The CmdK name in the sidebar | `Font.brand`: SF Rounded 17pt, semibold |
+| The Cmd-K name in the sidebar | `Font.brand`: SF Rounded 17pt, semibold |
 | Group bar chevron | `Font.disclosure`: 10pt, semibold |
 | Toast | `Font.toastTitle` (body, medium) over `Font.toastDetail` (subheadline) |
 | Regex fields | body, monospaced |
@@ -52,7 +52,7 @@ Hierarchy comes from weight and colour (primary, secondary, tertiary), not from 
 | Graphite | `#3A3D44` → `#1C1E22` | the icon's tile only: a keyboard deck |
 
 - **The icon** (`scripts/make-icon.swift`, built with `make icon` into `Resources/AppIcon.icns`): one ultramarine keycap on a graphite tile. Legend K centred on its ink (not its line box), with ⌘ as a top-left sublegend, as on a real key.
-- **The sidebar** opens with the icon and "CmdK" in SF Rounded semibold. Apps' sidebar tile is `Tint.apps` (Apple blue).
+- **The sidebar** opens with the icon and "Cmd-K" in SF Rounded semibold. Apps' sidebar tile is `Tint.apps` (Apple blue).
 - **No app tint.** Buttons, toggles, focus rings and list selection follow the Mac's accent colour, like any native app. Meanings use Apple's system colours, which adapt to dark mode and Increase Contrast.
 
 ## Colour

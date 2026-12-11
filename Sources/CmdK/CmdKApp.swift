@@ -52,9 +52,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         case .secureInput: symbol = "lock"
         case .needsPermission, .tapOff: symbol = "exclamationmark.triangle"
         }
-        statusItem.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "CmdK")
+        statusItem.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "Cmd-K")
         statusItem.button?.appearsDisabled = status == .paused
-        statusItem.button?.toolTip = "CmdK: " + status.message(trigger: controller.config.trigger)
+        statusItem.button?.toolTip = "Cmd-K: " + status.message(trigger: controller.config.trigger)
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -95,7 +95,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                           symbol: controller.paused ? "play.circle" : "pause.circle"))
         menu.addItem(item("Settings…", #selector(openSettings), key: ",", symbol: "gearshape"))
         menu.addItem(.separator())
-        menu.addItem(item("Quit CmdK", #selector(quit), key: "q"))
+        menu.addItem(item("Quit Cmd-K", #selector(quit), key: "q"))
     }
 
     private func item(_ title: String, _ action: Selector, key: String = "", symbol name: String? = nil) -> NSMenuItem {
@@ -130,7 +130,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             host.sizingOptions = []
             let window = NSWindow(contentViewController: host)
             window.contentMinSize = Theme.Layout.windowMin
-            window.title = "CmdK"
+            window.title = "Cmd-K"
             window.styleMask.formUnion([.resizable, .fullSizeContentView])
             window.toolbar = NSToolbar(identifier: "settings")
             window.toolbarStyle = .unified

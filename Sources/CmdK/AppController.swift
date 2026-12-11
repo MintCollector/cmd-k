@@ -97,7 +97,7 @@ final class AppController: ObservableObject {
         let name = Self.displayName(for: bundleID)
         let key = config.trigger.display
         let title = decision.layer == .notReadYet
-            ? "CmdK hasn't read \(name)'s menus yet"
+            ? "Cmd-K hasn't read \(name)'s menus yet"
             : "No \(key) palette for \(name)"
         Toast.shared.show(title: title, detail: "\(key) passed through · set one from the ⌘ menu")
     }

@@ -60,7 +60,7 @@ struct InspectorPane: View {
         if case .locked(let r, _) = lock {
             return "Locked at \(r.readAt.formatted(date: .omitted, time: .standard)). Unlock to see it live again."
         }
-        return "What CmdK sees right now, and what \(key) would do. Live while this pane is open."
+        return "What Cmd-K sees right now, and what \(key) would do. Live while this pane is open."
     }
 
     // MARK: Lock

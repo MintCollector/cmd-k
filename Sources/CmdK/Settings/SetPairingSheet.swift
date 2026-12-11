@@ -35,7 +35,7 @@ struct SetPairingSheet: View {
                     }
                 }
             }
-            Text("Pick a menu item. CmdK uses the item's own shortcut, so it keeps working if you change it in \(name).")
+            Text("Pick a menu item. Cmd-K uses the item's own shortcut, so it keeps working if you change it in \(name).")
                 .font(.callout).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             SearchField(text: $search, prompt: "Search menu items")
