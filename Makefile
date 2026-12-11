@@ -9,7 +9,7 @@
 #   make lint-design  flag UI values that should come from Theme (docs/design.md)
 #   make snapshots  render every pane in light and dark mode to build/snapshots (sample menus)
 #   make dump      print how every open app flows through the layers (ARGS=--tree for menus)
-#   make release   build a universal ad hoc signed CmdK.app and publish it as a GitHub release
+#   make release   build an Apple silicon ad hoc signed CmdK.app and publish it as a GitHub release
 
 APP_NAME    := CmdK
 IDENTITY    ?= CmdK Local Signing

@@ -14,7 +14,7 @@ Run on the Mac that will run CmdK. The signing certificate lives in that Mac's l
 | `make snapshots` | Renders every Settings pane, the sheet, hits and the toast, light and dark, to `build/snapshots/`. Sample menus, offscreen, debug build; never touches your settings. |
 | `make dump` | Prints what ⌘K does in every open app. `ARGS=--tree` adds full menus. |
 | `make app` | Builds `build/CmdK.app` without signing. |
-| `make release` | Tests, builds a universal (Apple silicon + Intel) `CmdK.app`, signs it ad hoc, zips it, tags `v<version>` and publishes a GitHub release. `DRY_RUN=1` stops after the zip. |
+| `make release` | Tests, builds an Apple silicon (arm64) `CmdK.app`, signs it ad hoc, zips it, tags `v<version>` and publishes a GitHub release. `DRY_RUN=1` stops after the zip. |
 | `make clean` | Removes `build/` and `.build/`. |
 
 ## Why the Signing Certificate

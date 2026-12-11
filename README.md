@@ -15,6 +15,8 @@ It's a small menu bar app (no Dock icon) for macOS 14 or later.
 
 ### Download
 
+Apple silicon Macs only (M1 or later).
+
 1. Get **CmdK-x.y.z.zip** from [Releases](https://github.com/MintCollector/cmd-k/releases/latest), unzip it, and move **CmdK.app** to Applications.
 2. Open it. macOS blocks it the first time, because it isn't notarized by Apple. Go to **System Settings › Privacy & Security** and click **Open Anyway**.
 3. Turn on **CmdK** in **System Settings › Privacy & Security › Accessibility**.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds a universal (Apple silicon + Intel) CmdK.app, signs it ad hoc, zips it and publishes it
+# Builds an Apple silicon (arm64) CmdK.app, signs it ad hoc, zips it and publishes it
 # as a GitHub release tagged v<version>. The version is CFBundleShortVersionString in
 # Resources/Info.plist: bump it there and commit before releasing.
 # Run via: make release      (DRY_RUN=1 builds the zip but doesn't tag or publish)
@@ -30,9 +30,9 @@ scripts/check-design-test.sh
 scripts/check-design.sh
 swift test
 
-echo "== Building CmdK $VERSION (arm64 + x86_64)"
-swift build -c release --arch arm64 --arch x86_64 --product CmdK
-BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
+echo "== Building CmdK $VERSION (arm64)"
+swift build -c release --arch arm64 --product CmdK
+BIN="$(swift build -c release --arch arm64 --show-bin-path)"
 
 rm -rf "$OUT" && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/CmdK" "$APP/Contents/MacOS/CmdK"
@@ -67,7 +67,7 @@ cat > "$NOTES" <<EOF
 **Updating:** after replacing the app, remove CmdK from the Accessibility list with **−**, then add it again.
 Each release has a new signature, so macOS forgets the old permission.
 
-Universal: Apple silicon and Intel, macOS 14 or later.
+Apple silicon only (M1 or later), macOS 14 or later.
 
 sha256 \`$SHA\`
 EOF
