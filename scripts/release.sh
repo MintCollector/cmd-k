@@ -1,0 +1,78 @@
+#!/bin/bash
+# Builds a universal (Apple silicon + Intel) CmdK.app, signs it ad hoc, zips it and publishes it
+# as a GitHub release tagged v<version>. The version is CFBundleShortVersionString in
+# Resources/Info.plist: bump it there and commit before releasing.
+# Run via: make release      (DRY_RUN=1 builds the zip but doesn't tag or publish)
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+PLIST=Resources/Info.plist
+VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")"
+TAG="v$VERSION"
+OUT=build/release
+APP="$OUT/CmdK.app"
+ZIP="$OUT/CmdK-$VERSION.zip"
+DRY_RUN="${DRY_RUN:-}"
+
+die() { echo "release: $*" >&2; exit 1; }
+
+if [ -z "$DRY_RUN" ]; then
+    [ -z "$(git status --porcelain)" ] || die "the working tree has changes; commit them first"
+    [ "$(git branch --show-current)" = main ] || die "release from main"
+    git fetch --quiet origin main --tags
+    [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || die "main isn't the same as origin/main; push or pull first"
+    ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null || die "$TAG already exists; bump CFBundleShortVersionString in $PLIST"
+    gh auth status >/dev/null 2>&1 || die "gh isn't logged in; run: gh auth login"
+fi
+
+echo "== Testing"
+scripts/check-design-test.sh
+scripts/check-design.sh
+swift test
+
+echo "== Building CmdK $VERSION (arm64 + x86_64)"
+swift build -c release --arch arm64 --arch x86_64 --product CmdK
+BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)"
+
+rm -rf "$OUT" && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+cp "$BIN/CmdK" "$APP/Contents/MacOS/CmdK"
+cp "$PLIST" "$APP/Contents/Info.plist"
+cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $(git rev-list --count HEAD)" "$APP/Contents/Info.plist"
+
+codesign --force --sign - "$APP"
+codesign --verify --strict "$APP"
+lipo -info "$APP/Contents/MacOS/CmdK"
+
+ditto -c -k --keepParent "$APP" "$ZIP"
+SHA="$(shasum -a 256 "$ZIP" | cut -d' ' -f1)"
+echo "== $ZIP"
+echo "sha256 $SHA"
+
+if [ -n "$DRY_RUN" ]; then
+    echo "DRY_RUN: not tagging or publishing"
+    exit 0
+fi
+
+NOTES="$OUT/notes.md"
+cat > "$NOTES" <<EOF
+## Install
+
+1. Download **CmdK-$VERSION.zip**, unzip it, and move **CmdK.app** to Applications.
+2. Open it. macOS blocks it the first time, because it isn't notarized by Apple.
+   Go to **System Settings › Privacy & Security** and click **Open Anyway**.
+   Or, in Terminal: \`xattr -dr com.apple.quarantine /Applications/CmdK.app\`
+3. Turn on **CmdK** in **System Settings › Privacy & Security › Accessibility**.
+
+**Updating:** after replacing the app, remove CmdK from the Accessibility list with **−**, then add it again.
+Each release has a new signature, so macOS forgets the old permission.
+
+Universal: Apple silicon and Intel, macOS 14 or later.
+
+sha256 \`$SHA\`
+EOF
+
+echo "== Publishing $TAG"
+git tag -a "$TAG" -m "CmdK $VERSION"
+git push origin "$TAG"
+gh release create "$TAG" "$ZIP" --title "CmdK $VERSION" --notes-file "$NOTES" --generate-notes

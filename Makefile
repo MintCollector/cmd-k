@@ -9,6 +9,7 @@
 #   make lint-design  flag UI values that should come from Theme (docs/design.md)
 #   make snapshots  render every pane in light and dark mode to build/snapshots (sample menus)
 #   make dump      print how every open app flows through the layers (ARGS=--tree for menus)
+#   make release   build a universal ad hoc signed CmdK.app and publish it as a GitHub release
 
 APP_NAME    := CmdK
 IDENTITY    ?= CmdK Local Signing
@@ -16,10 +17,10 @@ INSTALL_DIR ?= $(HOME)/Applications
 APP         := build/$(APP_NAME).app
 BIN         := .build/release
 
-.PHONY: help test lint-design snapshots build app icon cert sign install update dump clean
+.PHONY: help test lint-design snapshots build app icon cert sign install update release dump clean
 
 help:
-	@sed -n '1,14p' Makefile | sed 's/^# \{0,1\}//'
+	@sed -n '1,12p' Makefile | sed 's/^# \{0,1\}//'
 
 test: lint-design
 	swift test
@@ -71,6 +72,10 @@ install: sign
 update:
 	git pull --ff-only
 	$(MAKE) install
+
+# Version comes from CFBundleShortVersionString in Resources/Info.plist. DRY_RUN=1 skips tag and publish.
+release:
+	scripts/release.sh
 
 # Offscreen, from a debug build, with sample menus in a throwaway home; -appsFilter all lists them.
 snapshots:

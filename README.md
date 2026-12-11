@@ -13,7 +13,17 @@ It's a small menu bar app (no Dock icon) for macOS 14 or later.
 
 ## Install
 
-On the Mac that will run it:
+### Download
+
+1. Get **CmdK-x.y.z.zip** from [Releases](https://github.com/MintCollector/cmd-k/releases/latest), unzip it, and move **CmdK.app** to Applications.
+2. Open it. macOS blocks it the first time, because it isn't notarized by Apple. Go to **System Settings › Privacy & Security** and click **Open Anyway**.
+3. Turn on **CmdK** in **System Settings › Privacy & Security › Accessibility**.
+
+To update: replace the app, then remove CmdK from the Accessibility list with **−** and add it again. Each release has a new signature, so macOS forgets the old permission.
+
+### Build From Source
+
+Keeps the Accessibility permission across updates. On the Mac that will run it:
 
 ```sh
 git clone https://github.com/MintCollector/cmd-k.git ~/code/cmd-k
