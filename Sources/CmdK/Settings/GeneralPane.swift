@@ -8,7 +8,7 @@ struct GeneralPane: View {
     var body: some View {
         let key = controller.config.trigger.display
         VStack(spacing: 0) {
-        PaneHeader(text: "Whether \(key) is working, which key it is, and how CmdK starts.")
+        PaneHeader(text: "Whether \(key) is working, which key it is, and how Cmd-K starts.")
         Form {
             Section {
                 LabeledContent {
@@ -22,7 +22,7 @@ struct GeneralPane: View {
                 Toggle("Pause \(key)", isOn: $controller.paused)
             } footer: {
                 if case .secureInput = controller.status {
-                    Text("macOS hides every key from CmdK while Secure Input is on. Leave the password field, or turn off Secure Keyboard Entry in the app's menu.")
+                    Text("macOS hides every key from Cmd-K while Secure Input is on. Leave the password field, or turn off Secure Keyboard Entry in the app's menu.")
                         .foregroundStyle(.secondary)
                 }
             }

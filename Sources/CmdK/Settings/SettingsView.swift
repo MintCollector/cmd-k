@@ -92,7 +92,7 @@ struct SettingsView: View {
             Image(nsImage: NSApp.applicationIconImage)
                 .resizable().interpolation(.high)
                 .frame(width: Theme.Icon.brand, height: Theme.Icon.brand)
-            Text("CmdK").font(Theme.Font.brand)
+            Text("Cmd-K").font(Theme.Font.brand)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, Theme.Space.m)

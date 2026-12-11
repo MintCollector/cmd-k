@@ -124,7 +124,7 @@ extension AppsPane {
     var emptyDetail: String {
         if !search.isEmpty { return "No app matches \u{201C}\(search)\u{201D}." }
         switch filter {
-        case .noPalette: return "\(controller.config.trigger.display) opens a palette in every app CmdK knows."
+        case .noPalette: return "\(controller.config.trigger.display) opens a palette in every app Cmd-K knows."
         case .assigned: return "Pick an app and choose Change\u{2026} to give it a rule."
         default: return ""
         }

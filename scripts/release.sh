@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds an Apple silicon (arm64) CmdK.app, signs it with "CmdK Release Signing", zips it and publishes it
+# Builds an Apple silicon (arm64) Cmd-K.app, signs it with "CmdK Release Signing", zips it and publishes it
 # as a GitHub release tagged v<version>. The version is CFBundleShortVersionString in
 # Resources/Info.plist: bump it there and commit before releasing.
 # Every release must use the same certificate, or users lose the Accessibility grant on update.
@@ -11,8 +11,8 @@ PLIST=Resources/Info.plist
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")"
 TAG="v$VERSION"
 OUT=build/release
-APP="$OUT/CmdK.app"
-ZIP="$OUT/CmdK-$VERSION.zip"
+APP="$OUT/Cmd-K.app"
+ZIP="$OUT/Cmd-K-$VERSION.zip"
 DRY_RUN="${DRY_RUN:-}"
 IDENTITY="CmdK Release Signing"
 KEYCHAIN="$HOME/Library/Keychains/cmdk-release.keychain-db"
@@ -36,7 +36,7 @@ scripts/check-design-test.sh
 scripts/check-design.sh
 swift test
 
-echo "== Building CmdK $VERSION (arm64)"
+echo "== Building Cmd-K $VERSION (arm64)"
 swift build -c release --arch arm64 --product CmdK
 BIN="$(swift build -c release --arch arm64 --show-bin-path)"
 
@@ -64,13 +64,13 @@ NOTES="$OUT/notes.md"
 cat > "$NOTES" <<EOF
 ## Install
 
-1. Download **CmdK-$VERSION.zip**, unzip it, and move **CmdK.app** to Applications.
+1. Download **Cmd-K-$VERSION.zip**, unzip it, and move **Cmd-K.app** to Applications.
 2. Open it. macOS blocks it the first time, because it isn't notarized by Apple.
    Click **Done** (not Move to Trash), then go to **System Settings › Privacy & Security** and click **Open Anyway**.
-   Or, in Terminal: \`xattr -dr com.apple.quarantine /Applications/CmdK.app\`
-3. Turn on **CmdK** in **System Settings › Privacy & Security › Accessibility**.
+   Or, in Terminal: \`xattr -dr com.apple.quarantine /Applications/Cmd-K.app\`
+3. Turn on **Cmd-K** in **System Settings › Privacy & Security › Accessibility**.
 
-**Updating:** quit CmdK, replace the app, open it. The Accessibility permission carries over.
+**Updating:** quit Cmd-K, replace the app, open it. The Accessibility permission carries over.
 
 Apple silicon only (M1 or later), macOS 14 or later.
 
@@ -78,6 +78,6 @@ sha256 \`$SHA\`
 EOF
 
 echo "== Publishing $TAG"
-git tag -a "$TAG" -m "CmdK $VERSION"
+git tag -a "$TAG" -m "Cmd-K $VERSION"
 git push origin "$TAG"
-gh release create "$TAG" "$ZIP" --title "CmdK $VERSION" --notes-file "$NOTES" --generate-notes
+gh release create "$TAG" "$ZIP" --title "Cmd-K $VERSION" --notes-file "$NOTES" --generate-notes

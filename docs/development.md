@@ -2,19 +2,19 @@
 
 ## Build Commands
 
-Run on the Mac that will run CmdK. The signing certificate lives in that Mac's login keychain.
+Run on the Mac that will run Cmd-K. The signing certificate lives in that Mac's login keychain.
 
 | Command | Does |
 |---|---|
 | `make cert` | Creates the "CmdK Local Signing" certificate. Once per Mac. May ask for your login password. |
-| `make install` | Builds, signs, installs to `~/Applications/CmdK.app`, relaunches. |
+| `make install` | Builds, signs, installs to `~/Applications/Cmd-K.app`, relaunches. |
 | `make update` | `git pull --ff-only`, then `make install`. |
 | `make test` | Runs the design lint, then the unit tests (`swift test`). |
 | `make lint-design` | Flags UI values that should come from `Theme` (see [design system](design.md)). |
 | `make snapshots` | Renders every Settings pane, the sheet, hits and the toast, light and dark, to `build/snapshots/`. Sample menus, offscreen, debug build; never touches your settings. |
 | `make dump` | Prints what ⌘K does in every open app. `ARGS=--tree` adds full menus. |
-| `make app` | Builds `build/CmdK.app` without signing. |
-| `make release` | Tests, builds an Apple silicon (arm64) `CmdK.app`, signs it with the release certificate, zips it, tags `v<version>` and publishes a GitHub release. `DRY_RUN=1` stops after the zip. |
+| `make app` | Builds `build/Cmd-K.app` without signing. |
+| `make release` | Tests, builds an Apple silicon (arm64) `Cmd-K.app`, signs it with the release certificate, zips it, tags `v<version>` and publishes a GitHub release. `DRY_RUN=1` stops after the zip. |
 | `make clean` | Removes `build/` and `.build/`. |
 
 ## Why the Signing Certificate
@@ -61,7 +61,7 @@ Key files in `Sources/CmdKCore`:
 
 - **The tap never waits.** The event tap callback decides from cached data only. No Accessibility or AppKit calls on the tap thread, so a frozen app can't stall typing.
 - **Only the trigger key is touched.** Every other key passes straight through.
-- **Our own keys are marked.** Keys CmdK sends carry a user-data marker (`0x434D444B`, "CMDK") and the tap ignores them.
+- **Our own keys are marked.** Keys Cmd-K sends carry a user-data marker (`0x434D444B`, "CMDK") and the tap ignores them.
 - **Accessibility calls time out after 1s**, and run on a serial queue that drops jobs older than 1s.
 - **A menu read with fewer than 2 menus is rejected** (an app still starting or quitting).
 - **UI values come from `Theme`.** `make lint-design` fails on a raw colour or a literal size, spacing, radius, font size or opacity in `Sources/CmdK`. A line that truly needs one ends with `// design-ok: <reason>`; the reason is required. Strings and trailing comments are ignored. New rule? Add a line to `scripts/check-design-fixture/Bad.swift`.

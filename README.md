@@ -1,4 +1,4 @@
-# CmdK
+# Cmd-K
 
 One key opens the command palette in whatever Mac app is in front.
 
@@ -7,7 +7,7 @@ One key opens the command palette in whatever Mac app is in front.
 - Press **⌘K** in Slack, and Slack's own ⌘K switcher opens, as before.
 - In an app with no palette, ⌘K does what it always did. A small notice says so.
 
-CmdK has **no palette of its own**. It only opens the one the app already has.
+Cmd-K has **no palette of its own**. It only opens the one the app already has.
 
 It's a small menu bar app (no Dock icon) for macOS 14 or later.
 
@@ -17,11 +17,11 @@ It's a small menu bar app (no Dock icon) for macOS 14 or later.
 
 Apple silicon Macs only (M1 or later).
 
-1. Get **CmdK-x.y.z.zip** from [Releases](https://github.com/MintCollector/cmd-k/releases/latest), unzip it, and move **CmdK.app** to Applications.
+1. Get **Cmd-K-x.y.z.zip** from [Releases](https://github.com/MintCollector/cmd-k/releases/latest), unzip it, and move **Cmd-K.app** to Applications.
 2. Open it. macOS blocks it the first time, because it isn't notarized by Apple. Click **Done** (not Move to Trash), then go to **System Settings › Privacy & Security** and click **Open Anyway**.
-3. Turn on **CmdK** in **System Settings › Privacy & Security › Accessibility**.
+3. Turn on **Cmd-K** in **System Settings › Privacy & Security › Accessibility**.
 
-To update: quit CmdK, replace the app and open it. The Accessibility permission carries over.
+To update: quit Cmd-K, replace the app and open it. The Accessibility permission carries over.
 
 ### Build From Source
 
@@ -34,13 +34,13 @@ make cert      # once per Mac: creates the "CmdK Local Signing" certificate
 make install   # builds, signs, installs to ~/Applications and launches
 ```
 
-Then turn on **CmdK** in **System Settings › Privacy & Security › Accessibility**.
+Then turn on **Cmd-K** in **System Settings › Privacy & Security › Accessibility**.
 
 To update later: `make update` (pulls, then installs).
 
 ## How ⌘K Is Decided
 
-For the app in front, CmdK goes down these layers and stops at the first that applies:
+For the app in front, Cmd-K goes down these layers and stops at the first that applies:
 
 1. **Saved pairing.** A menu item (such as `View › Command Palette…`) or a shortcut (such as ⇧⌘P), built in or set by you.
 2. **Pass through.** The app's palette is already ⌘K (Slack, Superhuman, Discord). The key goes to the app untouched.
@@ -57,7 +57,7 @@ Details: [docs/guide.md](docs/guide.md).
   - Shows whether ⌘K is working, and what it does in the app in front.
   - **Set ⌘K for _app_…**: pick a menu item, record a shortcut, or pass ⌘K through, for the app in front.
   - **Pause ⌘K**, **Settings…** (Apps, Patterns and General).
-- **Opening CmdK again** (Finder, Spotlight, Raycast) while it runs shows Settings.
+- **Opening Cmd-K again** (Finder, Spotlight, Raycast) while it runs shows Settings.
 - **Browsers**: ⌘K focuses the address bar (⌘L).
 - **Settings › Apps**: every app and what ⌘K does there, with its full menus. Start here when an app doesn't do what you expect.
 - **Menu files**: each app's menus are saved as text in `~/Library/Application Support/CmdK/menus/`. Handy for writing new rules.
