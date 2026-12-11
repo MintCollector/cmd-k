@@ -20,7 +20,7 @@ KEYCHAIN="$HOME/Library/Keychains/cmdk-release.keychain-db"
 die() { echo "release: $*" >&2; exit 1; }
 
 if [ -z "$DRY_RUN" ]; then
-    [ -z "$(git status --porcelain)" ] || die "the working tree has changes; commit them first"
+    [ -z "$(git status --porcelain --untracked-files=no)" ] || die "the working tree has changes; commit them first"
     [ "$(git branch --show-current)" = main ] || die "release from main"
     git fetch --quiet origin main --tags
     [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || die "main isn't the same as origin/main; push or pull first"
