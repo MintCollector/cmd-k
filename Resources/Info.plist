@@ -9,7 +9,7 @@
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.jedwards.cmdk</string>
+	<string>com.huxley.cmdk</string>
 	<key>CFBundleName</key>
 	<string>CmdK</string>
 	<key>CFBundlePackageType</key>
